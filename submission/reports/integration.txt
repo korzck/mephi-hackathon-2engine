@@ -1,0 +1,14 @@
+PASS: 81 features vs training Parquet and RD, NEAR 1790834400000
+PASS: no prediction NOT_READY ['status']
+PASS: no prediction NOT_READY ['window', 'timestamps']
+PASS: no prediction STALE ['timestamps']
+PASS: no prediction INVALID ['timestamps']
+PASS: no prediction GAP ['timestamps']
+PASS: no prediction GAP ['timestamps']
+PASS: no prediction INVALID ['window']
+PASS: no prediction INVALID ['window']
+PASS: no prediction INVALID ['timeframe']
+PASS: no prediction INVALID ['schema_version']
+PASS: READY -> HTTP -> SQLite {"schema_version": "1.0", "model_version": "catboost-1", "symbol": "NEAR", "timeframe": "1m", "window_end_ms": 1798556760000, "status": "READY", "event_id": "catboost-1:NEAR:1m:1798556760000", "direction": "BUY_HOLD", "confidence": 0.5402980087231671, "missing_features": 10}
+PASS: duplicate, conflict, schema, binding, one stored event
+PASS: Node.js NEAR, 42 trades, 84 events

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Screen</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Market Screen</h1>
+      <p>Крипторынок · октябрь 2026 · UTC</p>
+    </header>
+    <section class="workspace" aria-label="График рынка">
+      <div class="toolbar">
+        <label>Тикер <input id="symbol" list="symbols" autocomplete="off" spellcheck="false"></label>
+        <datalist id="symbols"></datalist>
+        <label>Дата <select id="day"></select></label>
+        <label>Свечи <select id="interval">
+          <option value="1">1 мин</option><option value="5">5 мин</option>
+          <option value="15">15 мин</option><option value="60">1 ч</option>
+          <option value="240">4 ч</option><option value="1440">1 день</option>
+        </select></label>
+        <label>Данные <select id="model">
+          <option value="">Свечи</option>
+          <optgroup label="Этап 6 · С RDV">
+            <option value="catboost" selected>CatBoost</option>
+            <option value="logistic">Логистическая регрессия</option>
+          </optgroup></select></label>
+        <label id="strategy-field" hidden>Выход <select id="strategy">
+          <option value="timed">Через 15 минут</option><option value="stop_1pct">Стоп 1% или 15 минут</option>
+        </select></label>
+        <div class="actions">
+          <button id="zoom-in" aria-label="Приблизить">+</button>
+          <button id="zoom-out" aria-label="Отдалить">−</button>
+          <button id="reset">Сбросить вид</button>
+        </div>
+      </div>
+      <p id="status" role="status">Загружаем инструменты…</p>
+      <div id="values" aria-label="Значения выбранной свечи"></div>
+      <div class="direction-legend chart-legend" aria-label="Фон направления">
+        <span class="direction-up">Рост</span><span class="direction-down">Падение</span>
+        <span class="direction-neutral">Нейтрально</span><span class="direction-missing">Нет окна</span>
+        <span class="direction-scale">Насыщеннее — сильнее движение · историческая разметка с подтверждением разворота 0,6%</span>
+      </div>
+      <p class="signal-legend chart-legend" id="chart-legend" hidden>
+        <span>▲ Вход в лонг</span><span>▼ Вход в шорт</span>
+        <span>■ Выход</span><span>× Стоп-лосс</span>
+        <span>Контрастные полосы — открытые сделки</span>
+      </p>
+      <p id="prediction-status" class="chart-legend" role="status" hidden></p>
+      <div class="chart">
+        <canvas id="chart" tabindex="0" aria-label="Цена, объём и RDV. Стрелки перемещают график, плюс и минус меняют масштаб."></canvas>
+      </div>
+      <section id="backtest" class="backtest" hidden aria-label="Результат исторической симуляции">
+        <div class="backtest-header">
+          <div>
+            <h2>Баланс по тикеру</h2>
+            <p id="simulation-note">Поминутный тест · без комиссии · весь тестовый период</p>
+          </div>
+          <label>Начальный баланс, USD <input id="budget" type="number" min="1" step="1" value="1000"></label>
+          <button id="recent-trade" type="button">К последней сделке</button>
+        </div>
+        <p id="backtest-status" role="status"></p>
+        <canvas id="equity-chart" aria-label="Баланс после закрытия сделок"></canvas>
+        <div class="trade-list">
+          <table>
+            <thead><tr><th>Время UTC</th><th>Событие</th><th>Цена</th><th>Вероятность</th><th>Сделка</th><th>Баланс</th></tr></thead>
+            <tbody id="trade-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>Колесо меняет масштаб. Перетаскивание сдвигает график. Наведите курсор на свечу, чтобы увидеть значения.</footer>
+    </section>
+  </main>
+</body>
+</html>
